@@ -1,0 +1,111 @@
+@font-face {
+  font-family: "YouBlockhead";
+  src: url("assets/You Blockhead.ttf") format("truetype");
+}
+
+body {
+  font-family: 'YouBlockhead', 'Supercell-Magic', sans-serif;
+  background: black;
+  margin: 0;
+  overflow: hidden;
+  height: 100vh;
+}
+
+/* Background Layers */
+.background-layer {
+  position: fixed;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: blur(8px);
+  z-index: 1;
+  opacity: 1;
+  transition: opacity 1s ease;
+}
+#bgBefore { background-image: url("assets/clash_arena_blur.jpg"); }
+#bgAfter { background-image: url("assets/clash_arena_blur2.jpg"); opacity: 0; filter: blur(8px); z-index: 2; }
+
+/* Scene */
+.scene {
+  position: relative;
+  z-index: 5;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+/* Headline */
+h1 {
+  font-size: 52px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  display: inline-block;
+  text-align: center;
+  margin: 0;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all 0.6s ease;
+}
+h1.show {
+  opacity: 1;
+  transform: scale(1);
+}
+.yellow-text { color: #ffd700; }
+.white-text { color: #ffffff; }
+
+/* Placeholders */
+.placeholders { display: flex; justify-content: center; align-items: flex-start; gap: 40px; margin-top: 40px; transition: all 0.5s ease; }
+.placeholder { display: none; flex-direction: column; align-items: center; cursor: pointer; perspective: 800px; }
+.placeholder img { width: 160px; transition: transform 0.3s ease; transform-style: preserve-3d; backface-visibility: hidden; }
+.placeholder:hover img { transform: rotateY(10deg) scale(1.05); }
+
+/* Placeholder pop animation */
+@keyframes cardPop {
+  0% { transform: scale(0); opacity: 0; }
+  60% { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(1); }
+}
+.placeholder.show {
+  display: flex;
+  animation: cardPop 0.5s ease forwards;
+}
+
+/* Description Box */
+.desc-box { width: 320px; background: rgba(0,0,0,0.7); border: 3px solid #ffd36b; border-radius: 12px; padding: 14px; color: white; display: flex; align-items: flex-start; gap: 10px; opacity: 0; transform: translateY(10px); transition: all 0.3s ease; position: relative; }
+.desc-box.show { opacity: 1; transform: translateY(0); }
+.desc-box img { width: 80px; height: 80px; object-fit: contain; }
+.desc-close { position: absolute; right: 8px; top: 8px; cursor: pointer; }
+
+/* Floating items & confetti */
+#confetti,#kisses,#gems,#extra-floating{position:fixed;inset:0;pointer-events:none;z-index:10;}
+.kiss{position:absolute;font-size:32px;color:pink;text-shadow:0 0 10px #ff7eb9;animation:floatKiss 4s ease-in-out forwards;}
+.muwah{position:absolute;font-size:20px;color:#ff7eb9;animation:floatText 4s ease-in-out forwards;}
+.gem,.trophy,.flag{position:absolute;width:28px;height:28px;background-size:contain;background-repeat:no-repeat;animation:floatGem 6s ease-in-out forwards;}
+.gem{background-image:url("assets/gem.png");} .trophy{background-image:url("assets/trophy.png");width:34px;height:34px;}
+.flag{background-image:url("assets/flag_icon.png");width:26px;height:26px;}
+
+@keyframes floatGem {0%{opacity:0;transform:translateY(0);}20%{opacity:1;transform:translateY(-30px);}70%{opacity:1;transform:translateY(-150px) translateX(var(--moveX));}100%{opacity:0;transform:translateY(-250px) translateX(var(--moveX));}}
+@keyframes floatKiss {0%{opacity:0;transform:scale(0.8) translateY(0);}20%{opacity:1;transform:scale(1) translateY(-30px);}70%{opacity:1;transform:scale(1.1) translateY(-150px);}100%{opacity:0;transform:scale(1.2) translateY(-250px);}}
+@keyframes floatText {0%{opacity:0;transform:translateY(0);}20%{opacity:1;transform:translateY(-20px);}70%{opacity:1;transform:translateY(-100px);}100%{opacity:0;transform:translateY(-160px);}}
+
+.play{position: fixed; bottom:30px; left:50%; transform:translateX(-50%); padding:12px 24px; font-size:20px; font-weight:bold; border:none; border-radius:12px; background:linear-gradient(90deg,#0ea5e9,#06b6d4); color:white; cursor:pointer; z-index:20; box-shadow:0 0 15px #06b6d4; transition:0.3s;}
+.play:hover{transform:translateX(-50%) scale(1.05);}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

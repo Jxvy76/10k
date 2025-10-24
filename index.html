@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Openn!</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.cdnfonts.com/css/supercell-magic" rel="stylesheet">
+</head>
+<body>
+  <!-- Background Layers -->
+  <div class="background-layer before" id="bgBefore"></div>
+  <div class="background-layer after" id="bgAfter"></div>
+
+  <!-- Audio -->
+  <audio id="arenaAudio" src="assets/arena_theme.mp3" loop autoplay muted></audio>
+  <audio id="confettiPop" src="assets/confetti_pop.mp3"></audio>
+
+  <div class="scene">
+    <h1 id="headline" class="hidden">
+      <span class="yellow-text">Congratulations on 10K</span><br>
+      <span class="white-text">My Lovee</span>
+    </h1>
+
+    <div class="placeholders" id="placeholders">
+      <div class="placeholder" data-title="Congrats on 10k!!" data-icon="assets/Hog_Rider_card_render.webp">
+        <img src="assets/HogRiderCard.webp" alt="Hog Rider Card">
+      </div>
+      <div class="placeholder" data-title="u wish you had 10k in cash too brokiee" data-icon="assets/Evolved_P.E.K.K.A._1.webp">
+        <img src="assets/PEKKACardEvolution.webp" alt="P.E.K.K.A. Card">
+      </div>
+      <div class="placeholder" data-title="love you tho muwah" data-icon="assets/Evolved_Tesla.webp">
+        <img src="assets/TeslaCardEvolution.webp" alt="Tesla Card">
+      </div>
+    </div>
+  </div>
+
+  <!-- Effects -->
+  <canvas id="confetti"></canvas>
+  <div id="kisses"></div>
+  <div id="gems"></div>
+  <div id="extra-floating"></div>
+
+  <!-- Celebrate Button -->
+  <button id="playBtn" class="play">⚔️ Celebrate ⚔️</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
